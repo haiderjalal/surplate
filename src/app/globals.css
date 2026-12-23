@@ -1,0 +1,202 @@
+@import "tailwindcss";
+
+/* ---------------------------------------------------------------
+   Surplate design tokens. Mirrors brand/BRAND-GUIDELINES.md.
+   --------------------------------------------------------------- */
+@theme {
+  --color-ink: #17142a;
+  --color-night: #241b4a;
+  --color-dusk: #3b2a6b;
+  --color-ember: #ff6a3d;
+  --color-ember-deep: #f0501f;
+  --color-saffron: #ffb547;
+  --color-cream: #fff6ec;
+  --color-mint: #bfe6d0;
+  --color-mist: #ecdcff;
+  --color-muted: #6b6680;
+
+  --font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --shadow-card: 0 1px 0 rgb(23 20 42 / 0.04), 0 18px 40px -18px rgb(23 20 42 / 0.25);
+  --shadow-lift: 0 2px 0 rgb(23 20 42 / 0.05), 0 30px 60px -20px rgb(23 20 42 / 0.35);
+  --shadow-glow: 0 10px 40px -8px rgb(255 106 61 / 0.6);
+
+  --animate-marquee: marquee 40s linear infinite;
+  --animate-float: float 7s ease-in-out infinite;
+  --animate-float-slow: float 9s ease-in-out infinite reverse;
+  --animate-shimmer: shimmer 2.6s linear infinite;
+  --animate-pulse-ring: pulse-ring 2.2s ease-out infinite;
+  --animate-blob: blob 18s ease-in-out infinite;
+
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+  @keyframes float {
+    0%, 100% { transform: translate3d(0, 0, 0) rotate(var(--tilt, 0deg)); }
+    50% { transform: translate3d(0, -16px, 0) rotate(var(--tilt, 0deg)); }
+  }
+  @keyframes shimmer {
+    from { background-position: -200% 0; }
+    to { background-position: 200% 0; }
+  }
+  @keyframes pulse-ring {
+    0% { box-shadow: 0 0 0 0 rgb(255 106 61 / 0.55); }
+    80%, 100% { box-shadow: 0 0 0 14px rgb(255 106 61 / 0); }
+  }
+  @keyframes blob {
+    0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+    33% { transform: translate3d(40px, -30px, 0) scale(1.08); }
+    66% { transform: translate3d(-30px, 20px, 0) scale(0.95); }
+  }
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    scroll-behavior: smooth;
+  }
+  body {
+    background: var(--color-cream);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+  }
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+  }
+  ::selection {
+    background: var(--color-saffron);
+    color: var(--color-ink);
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-ember);
+    outline-offset: 3px;
+    border-radius: 10px;
+  }
+}
+
+@layer components {
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border-radius: 9999px;
+    padding: 0.8rem 1.4rem;
+    font-weight: 600;
+    font-size: 0.95rem;
+    transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease, color 0.2s ease;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .btn-sm {
+    padding: 0.5rem 1rem;
+    font-size: 0.875rem;
+  }
+  .btn:active { transform: scale(0.97); }
+  .btn:disabled { opacity: 0.45; cursor: not-allowed; transform: none; }
+  .btn-primary {
+    background: var(--color-ember);
+    color: #fff;
+    box-shadow: var(--shadow-glow);
+  }
+  .btn-primary:hover { background: var(--color-ember-deep); }
+  .btn-ink {
+    background: var(--color-ink);
+    color: var(--color-cream);
+  }
+  .btn-ink:hover { background: var(--color-dusk); }
+  .btn-ghost {
+    background: transparent;
+    color: var(--color-ink);
+    box-shadow: inset 0 0 0 1.5px rgb(23 20 42 / 0.18);
+  }
+  .btn-ghost:hover { box-shadow: inset 0 0 0 1.5px var(--color-ink); }
+  .btn-light {
+    background: rgb(255 255 255 / 0.08);
+    color: var(--color-cream);
+    box-shadow: inset 0 0 0 1.5px rgb(255 255 255 / 0.3);
+    backdrop-filter: blur(8px);
+  }
+  .btn-light:hover { background: rgb(255 255 255 / 0.16); }
+  .btn-lg {
+    padding: 1.1rem 1.6rem;
+    font-size: 1rem;
+  }
+  .bar-sunset {
+    background-image: linear-gradient(90deg, var(--color-ember) 0%, var(--color-saffron) 100%);
+  }
+
+  .field {
+    width: 100%;
+    border-radius: 16px;
+    border: 1.5px solid rgb(23 20 42 / 0.12);
+    background: #fff;
+    padding: 0.8rem 1rem;
+    font-size: 0.95rem;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+  .field:focus {
+    outline: none;
+    border-color: var(--color-ember);
+    box-shadow: 0 0 0 4px rgb(255 106 61 / 0.15);
+  }
+  .label {
+    display: block;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    color: var(--color-muted);
+    margin-bottom: 0.4rem;
+  }
+
+  .card {
+    border-radius: 28px;
+    background: #fff;
+    box-shadow: var(--shadow-card);
+  }
+
+  .text-sunset {
+    background-image: linear-gradient(100deg, var(--color-ember) 0%, var(--color-saffron) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .surface-dusk {
+    background:
+      radial-gradient(900px 500px at 85% -10%, rgb(255 106 61 / 0.35), transparent 60%),
+      radial-gradient(700px 500px at -10% 110%, rgb(255 181 71 / 0.22), transparent 60%),
+      linear-gradient(160deg, var(--color-night) 0%, var(--color-dusk) 65%, #4a2f6e 100%);
+  }
+
+  .shimmer-line {
+    background: linear-gradient(90deg, rgb(255 255 255 / 0) 0%, rgb(255 255 255 / 0.45) 50%, rgb(255 255 255 / 0) 100%);
+    background-size: 200% 100%;
+    animation: var(--animate-shimmer);
+  }
+
+  .noise::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.06;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  }
+}
+
+/* Respect users who ask for less motion. Content stays fully visible; only movement is removed. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

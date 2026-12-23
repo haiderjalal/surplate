@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 140" role="img" aria-label="Surplate">
+  <title>Surplate logo</title>
+  <defs>
+    <linearGradient id="sp-plate-h" x1="10" y1="8" x2="112" y2="110" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FF6A3D"/>
+      <stop offset="1" stop-color="#FFB547"/>
+    </linearGradient>
+    <mask id="sp-bite-h" maskUnits="userSpaceOnUse" x="0" y="0" width="120" height="120">
+      <rect width="120" height="120" fill="#fff"/>
+      <circle cx="100" cy="22" r="20" fill="#000"/>
+    </mask>
+    <mask id="sp-moon-h" maskUnits="userSpaceOnUse" x="0" y="0" width="120" height="120">
+      <rect width="120" height="120" fill="#000"/>
+      <circle cx="58" cy="62" r="25" fill="#fff"/>
+      <circle cx="69" cy="54" r="22" fill="#000"/>
+    </mask>
+  </defs>
+  <g transform="translate(10 10)">
+    <circle cx="60" cy="60" r="54" fill="url(#sp-plate-h)" mask="url(#sp-bite-h)"/>
+    <circle cx="60" cy="60" r="54" fill="#17142A" mask="url(#sp-moon-h)"/>
+  </g>
+  <text x="148" y="94" font-family="'Bricolage Grotesque', 'Inter', system-ui, sans-serif" font-weight="800" font-size="78" letter-spacing="-2.5" fill="#17142A">surplate</text>
+</svg>

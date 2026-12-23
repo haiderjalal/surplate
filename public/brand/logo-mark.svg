@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="Surplate mark">
+  <title>Surplate mark</title>
+  <defs>
+    <linearGradient id="sp-plate" x1="10" y1="8" x2="112" y2="110" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FF6A3D"/>
+      <stop offset="1" stop-color="#FFB547"/>
+    </linearGradient>
+    <!-- The bite: a cut-out at the top right. Surplus rescued from the bin. -->
+    <mask id="sp-bite" maskUnits="userSpaceOnUse" x="0" y="0" width="120" height="120">
+      <rect width="120" height="120" fill="#fff"/>
+      <circle cx="100" cy="22" r="20" fill="#000"/>
+    </mask>
+    <!-- The crescent: "after hours". Drawn in ink on top of the plate. -->
+    <mask id="sp-moon" maskUnits="userSpaceOnUse" x="0" y="0" width="120" height="120">
+      <rect width="120" height="120" fill="#000"/>
+      <circle cx="58" cy="62" r="25" fill="#fff"/>
+      <circle cx="69" cy="54" r="22" fill="#000"/>
+    </mask>
+  </defs>
+  <circle cx="60" cy="60" r="54" fill="url(#sp-plate)" mask="url(#sp-bite)"/>
+  <circle cx="60" cy="60" r="54" fill="#17142A" mask="url(#sp-moon)"/>
+</svg>

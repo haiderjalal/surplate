@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" role="img" aria-label="Surplate social card">
+  <defs>
+    <linearGradient id="og-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#241B4A"/>
+      <stop offset="0.6" stop-color="#3B2A6B"/>
+      <stop offset="1" stop-color="#FF6A3D"/>
+    </linearGradient>
+    <linearGradient id="og-plate" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FF6A3D"/>
+      <stop offset="1" stop-color="#FFB547"/>
+    </linearGradient>
+    <mask id="og-bite" maskUnits="userSpaceOnUse" x="0" y="0" width="1200" height="630">
+      <rect width="1200" height="630" fill="#fff"/>
+      <circle cx="905" cy="150" r="72" fill="#000"/>
+    </mask>
+    <mask id="og-moon" maskUnits="userSpaceOnUse" x="0" y="0" width="1200" height="630">
+      <rect width="1200" height="630" fill="#000"/>
+      <circle cx="355" cy="345" r="98" fill="#fff"/>
+      <circle cx="398" cy="306" r="86" fill="#000"/>
+    </mask>
+  </defs>
+  <rect width="1200" height="630" fill="url(#og-bg)"/>
+  <circle cx="980" cy="520" r="260" fill="#FFB547" opacity="0.18"/>
+  <circle cx="355" cy="345" r="210" fill="url(#og-plate)" mask="url(#og-bite)" opacity="0.98"/>
+  <circle cx="355" cy="345" r="210" fill="#17142A" mask="url(#og-moon)" opacity="0.95"/>
+  <text x="620" y="330" font-family="'Bricolage Grotesque', 'Inter', system-ui, sans-serif" font-weight="800" font-size="132" letter-spacing="-4" fill="#FFF6EC">surplate</text>
+  <text x="624" y="410" font-family="'Inter', system-ui, sans-serif" font-weight="500" font-size="40" fill="#FFF6EC" opacity="0.85">Great food, after hours.</text>
+  <text x="624" y="470" font-family="'Inter', system-ui, sans-serif" font-weight="600" font-size="28" fill="#FFB547">Up to 80% off local restaurant surplus</text>
+</svg>

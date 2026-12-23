@@ -1,0 +1,13 @@
+{
+  "name": "Surplate",
+  "short_name": "Surplate",
+  "description": "Great food, after hours. Discounted surplus food from local restaurants.",
+  "start_url": "/deals",
+  "display": "standalone",
+  "background_color": "#FFF6EC",
+  "theme_color": "#17142A",
+  "icons": [
+    { "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "/brand/logo-mark.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "maskable" }
+  ]
+}

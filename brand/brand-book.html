@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Surplate · Brand book v1.0</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Inter:wght@400..700&display=swap" rel="stylesheet" />
+<style>
+  :root{--ink:#17142A;--night:#241B4A;--dusk:#3B2A6B;--ember:#FF6A3D;--ember-deep:#F0501F;--saffron:#FFB547;--cream:#FFF6EC;--mint:#BFE6D0;--mist:#ECDCFF;--muted:#6B6680}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--cream);color:var(--ink);font-family:Inter,system-ui,sans-serif;line-height:1.6}
+  h1,h2,h3{font-family:"Bricolage Grotesque",system-ui,sans-serif;letter-spacing:-.02em;margin:0}
+  section{padding:88px 7vw;border-top:1px solid rgba(23,20,42,.1)}
+  .eyebrow{font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--ember-deep)}
+  .lead{font-size:18px;max-width:62ch;color:rgba(23,20,42,.8)}
+  .grid{display:grid;gap:24px}
+  .g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .panel{border-radius:28px;padding:40px;background:#fff;box-shadow:0 18px 40px -18px rgba(23,20,42,.25)}
+  .dusk{background:radial-gradient(900px 500px at 85% -10%,rgba(255,106,61,.35),transparent 60%),radial-gradient(700px 500px at -10% 110%,rgba(255,181,71,.22),transparent 60%),linear-gradient(160deg,var(--night) 0%,var(--dusk) 65%,#4a2f6e 100%);color:var(--cream)}
+  .sw{border-radius:24px;padding:28px;min-height:210px;display:flex;flex-direction:column;justify-content:space-between}
+  .sw code{font-size:13px;opacity:.85}
+  .sw strong{font-family:"Bricolage Grotesque",sans-serif;font-size:26px;font-weight:700}
+  .type-row{display:flex;align-items:baseline;gap:28px;border-bottom:1px solid rgba(23,20,42,.1);padding:18px 0}
+  .type-row small{color:var(--muted);font-size:13px;min-width:140px}
+  .btn{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:12px 22px;font-weight:600;font-size:15px;border:0}
+  .btn-p{background:var(--ember);color:#fff;box-shadow:0 10px 40px -8px rgba(255,106,61,.6)}
+  .btn-k{background:var(--ink);color:var(--cream)}
+  .btn-g{background:transparent;box-shadow:inset 0 0 0 1.5px rgba(23,20,42,.2);color:var(--ink)}
+  .tag{display:inline-block;border-radius:999px;padding:6px 12px;background:var(--mint);font-size:13px;font-weight:600}
+  .clear{position:relative;padding:36px;border:1.5px dashed rgba(23,20,42,.25);border-radius:20px;background:#fff}
+  .clear::before{content:"";position:absolute;inset:12px;border:1px dashed rgba(255,106,61,.5);border-radius:14px;pointer-events:none}
+  .dos{border-radius:20px;padding:22px;background:#fff}
+  .do{border-top:6px solid #2E9E6A}
+  .dont{border-top:6px solid #C62828}
+  .motion-demo{height:120px;border-radius:20px;background:#fff;position:relative;overflow:hidden}
+  .ball{position:absolute;top:30px;left:20px;width:60px;height:60px;border-radius:50%;background:linear-gradient(135deg,var(--ember),var(--saffron));animation:bob 2.4s cubic-bezier(.22,1,.36,1) infinite}
+  @keyframes bob{0%,100%{transform:translateX(0)}50%{transform:translateX(calc(100% + 80px))}}
+  @media (prefers-reduced-motion:reduce){.ball{animation:none}}
+  @media (max-width:900px){.g2,.g3,.g4{grid-template-columns:1fr}section{padding:64px 6vw}}
+</style>
+</head>
+<body>
+
+<!-- COVER -->
+<section class="dusk" style="min-height:92vh;display:flex;flex-direction:column;justify-content:space-between;border:0;padding:72px 7vw">
+  <div class="eyebrow" style="color:var(--saffron)">Brand book · version 1.0</div>
+  <div>
+    <img src="../public/brand/logo-horizontal-reverse.svg" alt="Surplate logo" style="height:110px;width:auto" />
+    <h1 style="font-size:clamp(56px,9vw,128px);line-height:.92;margin-top:44px;font-weight:800">Great food,<br/>after hours.</h1>
+    <p class="lead" style="color:rgba(255,246,236,.8);margin-top:28px">How Surplate looks, sounds and moves. Use this book with <code>BRAND-GUIDELINES.md</code> and the files in <code>public/brand/</code>.</p>
+  </div>
+  <div style="display:flex;gap:12px;flex-wrap:wrap"><span class="tag" style="background:rgba(255,255,255,.12);color:var(--cream)">Name: Surplate</span><span class="tag" style="background:rgba(255,255,255,.12);color:var(--cream)">Tagline: Great food, after hours.</span></div>
+</section>
+
+<!-- 1. STORY -->
+<section>
+  <div class="grid g2" style="align-items:center">
+    <div>
+      <div class="eyebrow">01 · Story</div>
+      <h2 style="font-size:52px;margin-top:14px;line-height:1.02">Closing time should not mean the bin.</h2>
+    </div>
+    <div>
+      <p class="lead">Restaurants end every day with good food they cannot serve tomorrow. Neighbours want that food and cannot find it at the right moment. Surplate puts the two together in a short, timed window.</p>
+      <p class="lead">Mission: rescue good food, one evening at a time.<br/>Promise: great food, after hours, at up to 80% off.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 2. NAME -->
+<section>
+  <div class="eyebrow">02 · Name</div>
+  <h2 style="font-size:48px;margin:14px 0 28px">Surplus + plate.</h2>
+  <div class="grid g3">
+    <div class="panel"><h3 style="font-size:40px;color:var(--ember)">Surplus</h3><p>What we rescue: good food that would otherwise go unsold.</p></div>
+    <div class="panel"><h3 style="font-size:40px;color:var(--ember)">+</h3><p>Two words, one ingredient list. Easy to say in any language.</p></div>
+    <div class="panel"><h3 style="font-size:40px;color:var(--ember)">Plate</h3><p>Where it ends up: on your table, not in the bin.</p></div>
+  </div>
+  <p class="lead" style="margin-top:24px;font-size:15px;color:var(--muted)">Trademark clearance is pending. Run a formal USPTO and EUIPO search before launch. A small Texas cottage-food marketplace uses a similar name.</p>
+</section>
+
+<!-- 3. LOGO -->
+<section>
+  <div class="eyebrow">03 · Logo</div>
+  <h2 style="font-size:48px;margin:14px 0 28px">Plate, bite and moon.</h2>
+  <div class="grid g2">
+    <div class="panel" style="display:flex;align-items:center;justify-content:center;min-height:360px">
+      <img src="../public/brand/logo-mark.svg" alt="Surplate mark" style="width:260px;height:260px" />
+    </div>
+    <div class="panel" style="background:var(--ink);display:flex;align-items:center;justify-content:center;min-height:360px">
+      <img src="../public/brand/logo-horizontal-reverse.svg" alt="Surplate horizontal logo, reversed" style="width:100%;max-width:440px" />
+    </div>
+  </div>
+  <div class="grid g3" style="margin-top:24px">
+    <div class="panel"><h3>The plate</h3><p>A round plate from Ember to Saffron. It is the food, and the warmth of the brand.</p></div>
+    <div class="panel"><h3>The bite</h3><p>A cut-out at the top right: surplus rescued before it is wasted.</p></div>
+    <div class="panel"><h3>The moon</h3><p>A crescent in Ink: we sell after hours. Night is part of the identity.</p></div>
+  </div>
+  <h3 style="font-size:28px;margin:48px 0 16px">Clear space</h3>
+  <div class="clear" style="display:flex;align-items:center;justify-content:center;min-height:260px">
+    <img src="../public/brand/logo-horizontal.svg" alt="Logo with clear space" style="width:420px" />
+  </div>
+  <p class="lead" style="margin-top:12px;font-size:15px">Keep the dashed margin clear on every side. Its width equals the height of the bite.</p>
+  <h3 style="font-size:28px;margin:48px 0 16px">Minimum size</h3>
+  <div class="grid g2">
+    <div class="panel" style="display:flex;align-items:center;gap:24px"><img src="../public/brand/logo-mark.svg" alt="" style="width:24px;height:24px" /><span style="font-size:14px;color:var(--muted)">Mark: 24 px digital · 8 mm print</span></div>
+    <div class="panel" style="display:flex;align-items:center;gap:24px"><img src="../public/brand/logo-horizontal.svg" alt="" style="width:120px" /><span style="font-size:14px;color:var(--muted)">Lockup: 120 px digital · 30 mm print</span></div>
+  </div>
+  <h3 style="font-size:28px;margin:48px 0 16px">Don'ts</h3>
+  <div class="grid g4">
+    <div class="dos dont"><strong>Don't rotate</strong><p style="font-size:14px">Keep the logo level.</p></div>
+    <div class="dos dont"><strong>Don't recolour</strong><p style="font-size:14px">Use the approved gradient, or the reverse version.</p></div>
+    <div class="dos dont"><strong>Don't add effects</strong><p style="font-size:14px">No shadows, bevels or glows.</p></div>
+    <div class="dos dont"><strong>Don't move the bite</strong><p style="font-size:14px">Its position is part of the mark.</p></div>
+  </div>
+</section>
+
+<!-- 4. COLOUR -->
+<section>
+  <div class="eyebrow">04 · Colour</div>
+  <h2 style="font-size:48px;margin:14px 0 28px">Dusk and ember.</h2>
+  <div class="grid g4">
+    <div class="sw" style="background:var(--ink);color:var(--cream)"><strong>Ink</strong><code>#17142A · 23 20 42<br/>CMYK 85 80 45 65</code></div>
+    <div class="sw" style="background:var(--night);color:var(--cream)"><strong>Night</strong><code>#241B4A · 36 27 74<br/>CMYK 90 90 45 40</code></div>
+    <div class="sw" style="background:var(--dusk);color:var(--cream)"><strong>Dusk</strong><code>#3B2A6B · 59 42 107<br/>CMYK 90 95 30 15</code></div>
+    <div class="sw" style="background:var(--ember);color:#fff"><strong>Ember</strong><code>#FF6A3D · 255 106 61<br/>CMYK 0 70 80 0</code></div>
+    <div class="sw" style="background:var(--ember-deep);color:#fff"><strong>Ember Deep</strong><code>#F0501F · 240 80 31<br/>CMYK 0 80 95 0</code></div>
+    <div class="sw" style="background:var(--saffron);color:var(--ink)"><strong>Saffron</strong><code>#FFB547 · 255 181 71<br/>CMYK 0 30 75 0</code></div>
+    <div class="sw" style="background:var(--cream);border:1px solid rgba(23,20,42,.12)"><strong>Cream</strong><code>#FFF6EC · 255 246 236<br/>CMYK 0 4 8 0</code></div>
+    <div class="sw" style="background:var(--mint)"><strong>Mint</strong><code>#BFE6D0 · 191 230 208<br/>CMYK 20 0 15 0</code></div>
+    <div class="sw" style="background:var(--mist)"><strong>Mist</strong><code>#ECDCFF · 236 220 255<br/>CMYK 8 14 0 0</code></div>
+    <div class="sw" style="background:var(--muted);color:#fff"><strong>Muted</strong><code>#6B6680 · 107 102 128<br/>CMYK 60 60 35 10</code></div>
+  </div>
+  <div class="panel" style="margin-top:28px;display:flex;height:120px;padding:0;overflow:hidden;border-radius:20px">
+    <div style="flex:60;background:var(--cream)"></div><div style="flex:25;background:linear-gradient(160deg,var(--night),var(--dusk))"></div><div style="flex:15;background:linear-gradient(100deg,var(--ember),var(--saffron))"></div>
+  </div>
+  <p class="lead" style="margin-top:14px;font-size:15px">Ratio: cream 60 · dusk 25 · ember and saffron 15. Ember is for actions and discounts only.</p>
+  <p class="lead" style="font-size:15px;color:var(--muted)">Contrast: Ink on Cream 14.9:1 (AAA). Ember on white 3.3:1, large text or with an icon only. Use Ember Deep for small text (4.9:1).</p>
+</section>
+
+<!-- 5. TYPE -->
+<section>
+  <div class="eyebrow">05 · Typography</div>
+  <h2 style="font-size:48px;margin:14px 0 28px">Two faces, one voice.</h2>
+  <div class="grid g2" style="gap:40px">
+    <div>
+      <div style="font-family:'Bricolage Grotesque',sans-serif;font-size:140px;font-weight:800;line-height:.9;letter-spacing:-.04em">Aa</div>
+      <h3 style="margin-top:18px;font-size:28px">Bricolage Grotesque</h3>
+      <p style="color:var(--muted)">Display. Weights 600 to 800. Headlines, prices and numbers.</p>
+    </div>
+    <div>
+      <div style="font-family:Inter,sans-serif;font-size:140px;font-weight:600;line-height:.9;letter-spacing:-.04em">Aa</div>
+      <h3 style="margin-top:18px;font-size:28px">Inter</h3>
+      <p style="color:var(--muted)">Text and UI. Weights 400 to 700. Body, forms and labels.</p>
+    </div>
+  </div>
+  <div style="margin-top:48px">
+    <div class="type-row"><small>Display XL 96</small><span style="font-family:'Bricolage Grotesque';font-size:72px;font-weight:800;letter-spacing:-.04em">Great food</span></div>
+    <div class="type-row"><small>H1 56</small><span style="font-family:'Bricolage Grotesque';font-size:44px;font-weight:700">Tonight&apos;s drops</span></div>
+    <div class="type-row"><small>H3 22</small><span style="font-family:'Bricolage Grotesque';font-size:22px;font-weight:700">Wood-fired margherita pack</span></div>
+    <div class="type-row"><small>Body 16</small><span style="font-size:16px">Pick a window, reserve in seconds, and collect with your code.</span></div>
+    <div class="type-row"><small>Label 12</small><span style="font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--ember-deep)">Live now · 9 PM to noon</span></div>
+  </div>
+</section>
+
+<!-- 6. VOICE -->
+<section>
+  <div class="eyebrow">06 · Voice</div>
+  <h2 style="font-size:48px;margin:14px 0 28px">Warm, direct, a little playful.</h2>
+  <div class="grid g2">
+    <div class="dos do"><strong>We say</strong>
+      <ul style="padding-left:18px;margin:12px 0 0"><li>"Great food, after hours."</li><li>"Tonight's drops close at noon."</li><li>"Pickup code: 482 915"</li><li>"Sold out. Turn on alerts for the next drop."</li></ul></div>
+    <div class="dos dont"><strong>We don't say</strong>
+      <ul style="padding-left:18px;margin:12px 0 0"><li>"Stop wasting food!"</li><li>"Limited time only!!!"</li><li>"Please remember your code"</li><li>"Sorry, no more food."</li></ul></div>
+  </div>
+</section>
+
+<!-- 7. COMPONENTS -->
+<section>
+  <div class="eyebrow">07 · Components</div>
+  <h2 style="font-size:48px;margin:14px 0 28px">Buttons, badges, cards.</h2>
+  <div class="panel" style="display:flex;flex-wrap:wrap;gap:16px;align-items:center">
+    <span class="btn btn-p">Browse tonight's deals →</span>
+    <span class="btn btn-k">Sign in</span>
+    <span class="btn btn-g">List my surplus</span>
+    <span style="background:var(--ember);color:#fff;font-weight:800;border-radius:999px;padding:8px 14px">−50%</span>
+    <span style="background:#fff;box-shadow:inset 0 0 0 1px rgba(23,20,42,.12);border-radius:999px;padding:8px 14px;font-weight:600">● 4 left</span>
+    <span style="background:var(--ink);color:var(--cream);border-radius:999px;padding:8px 14px;font-weight:700">Sold out</span>
+    <span class="tag">vegan</span> <span class="tag" style="background:var(--mist)">halal</span>
+  </div>
+</section>
+
+<!-- 8. MOTION -->
+<section>
+  <div class="eyebrow">08 · Motion</div>
+  <h2 style="font-size:48px;margin:14px 0 28px">Motion explains, never blocks.</h2>
+  <div class="grid g2">
+    <div class="panel"><h3>Reveal on scroll</h3><p>Fade and 28 px rise, 700 ms, ease-out (0.22, 1, 0.36, 1). Plays once.</p>
+      <div class="motion-demo" style="margin-top:20px"><div class="ball"></div></div></div>
+    <div class="panel"><h3>Reduced motion</h3><p>If the OS asks for less motion, animation is removed and all content remains visible. Built into CSS and Motion's <code>reducedMotion="user"</code>.</p>
+      <ul style="padding-left:18px"><li>Hero headline: 90 ms stagger</li><li>Floating cards: 7–9 s ambient float</li><li>Card hover: lift 8 px, image 1.07</li></ul></div>
+  </div>
+</section>
+
+<!-- 9. PHOTOGRAPHY -->
+<section>
+  <div class="eyebrow">09 · Imagery</div>
+  <h2 style="font-size:48px;margin:14px 0 28px">Real food, real light.</h2>
+  <div class="grid g3">
+    <div class="panel"><h3>Natural light</h3><p>Window light, slightly warm grade, plates as they will be served.</p></div>
+    <div class="panel"><h3>30–45° or overhead</h3><p>Shows the food clearly. No heavy styling or props that aren't served.</p></div>
+    <div class="panel"><h3>Placeholders</h3><p>Restaurants without a photo see the branded plate on a gradient. Never stock photos presented as the restaurant's own.</p></div>
+  </div>
+</section>
+
+<!-- 10. DOS & DON'TS -->
+<section class="dusk" style="border:0">
+  <div class="eyebrow" style="color:var(--saffron)">10 · Applications</div>
+  <h2 style="font-size:48px;margin:14px 0 28px;color:var(--cream)">Where the brand lives.</h2>
+  <div class="grid g3">
+    <div class="panel" style="background:rgba(255,255,255,.06);color:var(--cream)"><h3>App icon</h3><p>Mark on Ember-to-Saffron, or Ink with a cream mark.</p></div>
+    <div class="panel" style="background:rgba(255,255,255,.06);color:var(--cream)"><h3>Social card</h3><p>Headline first, then the offer. See <code>public/brand/og-card.svg</code>.</p></div>
+    <div class="panel" style="background:rgba(255,255,255,.06);color:var(--cream)"><h3>Email</h3><p>Cream background, Ink text, one Ember button.</p></div>
+  </div>
+</section>
+
+<footer style="padding:48px 7vw;background:var(--ink);color:rgba(255,246,236,.7);font-size:14px">
+  Surplate brand book v1.0 · Trademark clearance pending · Fonts: Bricolage Grotesque and Inter (SIL OFL)
+</footer>
+</body>
+</html>
