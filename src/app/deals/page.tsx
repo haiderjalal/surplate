@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import { ListingCard } from "@/components/ListingCard";
 import { Reveal } from "@/components/Reveal";
+import { SearchBox } from "@/components/SearchBox";
+import { Pagination } from "@/components/Pagination";
 import { getFeed } from "@/lib/data";
 import { CITIES } from "@/lib/config";
 
@@ -9,12 +12,13 @@ export const metadata: Metadata = { title: "Browse deals" };
 export default async function DealsPage({
   searchParams,
 }: {
-  searchParams: Promise<{ city?: string; q?: string }>;
+  searchParams: Promise<{ city?: string; q?: string; page?: string }>;
 }) {
   const params = await searchParams;
   const city = CITIES.find((c) => c === params.city);
   const q = (params.q ?? "").slice(0, 80);
-  const { listings, demo } = await getFeed({ city, q });
+  const page = Math.max(1, Number.parseInt(params.page ?? "1", 10) || 1);
+  const { listings, hasMore, demo } = await getFeed({ city, q }, page);
 
   return (
     <div className="mx-auto max-w-6xl px-6 pb-24 pt-14">
@@ -22,16 +26,15 @@ export default async function DealsPage({
         <p className="text-sm font-bold uppercase tracking-[0.18em] text-ember">Browse</p>
         <h1 className="mt-3 text-5xl font-extrabold tracking-tight">Deals near you</h1>
         <p className="mt-3 text-muted">
-          {listings.length} live {listings.length === 1 ? "drop" : "drops"}
+          {listings.length} {listings.length === 1 ? "drop" : "drops"} on this page
           {demo && " · sample data (demo mode)"}
         </p>
       </Reveal>
 
       <form method="GET" className="mt-10 flex flex-wrap items-end gap-3 rounded-3xl bg-white p-4 shadow-[var(--shadow-card)]">
-        <div className="min-w-48 flex-1">
-          <label htmlFor="q" className="label">Search</label>
-          <input id="q" name="q" defaultValue={q} placeholder="Pizza, sushi, bread…" className="field" maxLength={80} />
-        </div>
+        <Suspense fallback={<div className="min-w-48 flex-1 h-[70px]" aria-hidden="true" />}>
+          <SearchBox initialQuery={q} />
+        </Suspense>
         <div className="min-w-44">
           <label htmlFor="city" className="label">City</label>
           <select id="city" name="city" defaultValue={city ?? ""} className="field">
@@ -54,6 +57,13 @@ export default async function DealsPage({
           ))}
         </div>
       )}
+
+      <Pagination
+        basePath="/deals"
+        params={{ q: q || undefined, city: city || undefined }}
+        page={page}
+        hasMore={hasMore}
+      />
     </div>
   );
 }

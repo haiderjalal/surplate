@@ -113,7 +113,7 @@ export function Hero({ featured }: { featured: Listing[] }) {
                 <div className={i === 1 ? "animate-float-slow" : "animate-float"} style={{ animationDelay: `${i * -1.7}s` }}>
                   <div className="overflow-hidden rounded-[26px] bg-white p-3 text-ink shadow-[0_30px_60px_-20px_rgb(0_0_0/0.5)]">
                     <div className="relative aspect-[4/3] overflow-hidden rounded-[18px]">
-                      <ListingArt id={l.id} imagePath={l.image_path} alt={l.title} />
+                      <ListingArt id={l.id} imagePath={l.image_path} alt={l.title} priority={i === 0} sizes="260px" />
                       <span className="absolute left-2.5 top-2.5 rounded-full bg-ember px-2.5 py-1 text-xs font-bold text-white shadow-glow">
                         −{pct}%
                       </span>

@@ -1,25 +1,40 @@
 import "server-only";
-import { createClient } from "./supabase/server";
+import { cache } from "react";
+import { createPublicClient } from "./supabase/public";
 import { demoListings } from "./demo";
 import { isDemoMode, isSupabaseConfigured } from "./env";
 import type { Listing } from "@/types";
 
 export type FeedFilters = { city?: string; q?: string };
+export type FeedPage = { listings: Listing[]; hasMore: boolean; page: number; demo: boolean };
 
-/** Live listings whose order window is still open. Falls back to demo data when configured to. */
-export async function getFeed(filters: FeedFilters = {}): Promise<{ listings: Listing[]; demo: boolean }> {
+export const PAGE_SIZE = 12;
+
+// Only the columns the UI renders. No select("*"), so payloads stay small.
+const LISTING_COLUMNS =
+  "id, restaurant_id, title, description, image_path, dietary_tags, quantity_total, quantity_left, " +
+  "original_price_cents, sale_price_cents, order_opens_at, order_closes_at, pickup_start, pickup_end, status, " +
+  "restaurants!inner(id, name, city, cuisine)";
+
+/** One page of live listings whose order window is still open. Falls back to demo data when configured. */
+export async function getFeed(filters: FeedFilters = {}, page = 1): Promise<FeedPage> {
+  const safePage = Number.isFinite(page) && page >= 1 ? Math.floor(page) : 1;
+
   if (!isSupabaseConfigured()) {
-    return { listings: filterDemo(demoListings(), filters), demo: true };
+    return paginateDemo(filters, safePage);
   }
 
-  const supabase = await createClient();
+  const supabase = createPublicClient();
+  const from = (safePage - 1) * PAGE_SIZE;
+  // Fetch one extra row to learn whether a next page exists, without a separate count query.
   let query = supabase
     .from("listings")
-    .select("*, restaurants!inner(id, name, city, cuisine)")
+    .select(LISTING_COLUMNS)
     .eq("status", "live")
     .gt("order_closes_at", new Date().toISOString())
     .order("order_closes_at", { ascending: true })
-    .limit(120);
+    .order("id", { ascending: true })
+    .range(from, from + PAGE_SIZE);
 
   if (filters.city) query = query.eq("restaurants.city", filters.city);
   if (filters.q) {
@@ -31,30 +46,49 @@ export async function getFeed(filters: FeedFilters = {}): Promise<{ listings: Li
   const { data, error } = await query;
   if (error) {
     console.error("getFeed failed", error.message);
-    if (isDemoMode()) return { listings: filterDemo(demoListings(), filters), demo: true };
-    return { listings: [], demo: false };
+    if (isDemoMode()) return paginateDemo(filters, safePage);
+    return { listings: [], hasMore: false, page: safePage, demo: false };
   }
 
-  if ((!data || data.length === 0) && isDemoMode()) {
-    return { listings: filterDemo(demoListings(), filters), demo: true };
+  if ((!data || data.length === 0) && isDemoMode() && safePage === 1) {
+    return paginateDemo(filters, safePage);
   }
-  return { listings: (data as unknown as Listing[]) ?? [], demo: false };
+
+  const rows = (data as unknown as Listing[]) ?? [];
+  return {
+    listings: rows.slice(0, PAGE_SIZE),
+    hasMore: rows.length > PAGE_SIZE,
+    page: safePage,
+    demo: false,
+  };
 }
 
-export async function getListing(id: string): Promise<{ listing: Listing | null; demo: boolean }> {
+/** Deduplicated per request: generateMetadata() and the page share one query. */
+export const getListing = cache(async (id: string): Promise<{ listing: Listing | null; demo: boolean }> => {
   if (!isSupabaseConfigured()) {
     return { listing: demoListings().find((l) => l.id === id) ?? null, demo: true };
   }
-  const supabase = await createClient();
+  const supabase = createPublicClient();
   const { data, error } = await supabase
     .from("listings")
-    .select("*, restaurants!inner(id, name, city, cuisine)")
+    .select(LISTING_COLUMNS)
     .eq("id", id)
     .maybeSingle();
   if ((error || !data) && isDemoMode()) {
     return { listing: demoListings().find((l) => l.id === id) ?? null, demo: true };
   }
   return { listing: (data as unknown as Listing) ?? null, demo: false };
+});
+
+function paginateDemo(filters: FeedFilters, page: number): FeedPage {
+  const all = filterDemo(demoListings(), filters);
+  const from = (page - 1) * PAGE_SIZE;
+  return {
+    listings: all.slice(from, from + PAGE_SIZE),
+    hasMore: all.length > from + PAGE_SIZE,
+    page,
+    demo: true,
+  };
 }
 
 function filterDemo(list: Listing[], f: FeedFilters): Listing[] {

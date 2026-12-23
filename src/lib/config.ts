@@ -14,7 +14,7 @@ export const STRIPE_COUNTRY = (process.env.STRIPE_CONNECT_COUNTRY ?? "US").toUpp
 export const LIMITS = {
   maxQuantityPerOrder: 10,
   imageMaxBytes: 5 * 1024 * 1024,
-  imageMimeTypes: ["image/jpeg", "image/png", "image/webp"] as const,
+  imageMimeTypes: ["image/jpeg", "image/png", "image/webp", "image/avif"] as const,
   checkoutSessionMinutes: 30, // Stripe requires >= 30 minutes
   minDiscountPercent: 10,
   maxDiscountPercent: 80,

@@ -7,6 +7,9 @@ import { getFeed } from "@/lib/data";
 import { DEFAULT_FEES } from "@/lib/config";
 import { formatCents, splitOrder } from "@/lib/money";
 
+// Public page: rendered once, cached at the CDN, refreshed every 60 seconds.
+export const revalidate = 60;
+
 export default async function HomePage() {
   const { listings } = await getFeed();
   const featured = listings.slice(0, 6);

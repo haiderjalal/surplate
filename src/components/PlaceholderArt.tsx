@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { listingImageUrl } from "@/lib/env";
 
 const PALETTES = [
@@ -15,11 +16,41 @@ function hash(s: string): number {
   return h;
 }
 
-/** Photo if one exists, otherwise a branded gradient plate. Keeps cards attractive without photos. */
-export function ListingArt({ id, imagePath, alt, className }: { id: string; imagePath: string | null; alt: string; className?: string }) {
+/**
+ * Listing photo or branded placeholder.
+ * Photos go through next/image: AVIF or WebP when the browser supports it, responsive sizes,
+ * lazy loading by default. Set priority only for the first visible image above the fold.
+ */
+export function ListingArt({
+  id,
+  imagePath,
+  alt,
+  className,
+  priority = false,
+  sizes = "(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw",
+}: {
+  id: string;
+  imagePath: string | null;
+  alt: string;
+  className?: string;
+  priority?: boolean;
+  sizes?: string;
+}) {
   const url = listingImageUrl(imagePath);
   if (url) {
-    return <img src={url} alt={alt} loading="lazy" className={`h-full w-full object-cover ${className ?? ""}`} />;
+    return (
+      <div className={`relative h-full w-full ${className ?? ""}`}>
+        <Image
+          src={url}
+          alt={alt}
+          fill
+          sizes={sizes}
+          priority={priority}
+          loading={priority ? undefined : "lazy"}
+          className="object-cover"
+        />
+      </div>
+    );
   }
   const [a, b] = PALETTES[hash(id) % PALETTES.length];
   return (

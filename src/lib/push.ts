@@ -54,7 +54,7 @@ export async function notifyNewListing(alert: NewListingAlert): Promise<{ sent: 
         sendNotification(
           { endpoint: s.endpoint, keys: { p256dh: s.p256dh, auth: s.auth_key } },
           payload,
-          { TTL: 60 * 60, urgency: "normal" },
+          { TTL: 60 * 60, urgency: "normal", timeout: 8_000 },
         ),
       ),
     );

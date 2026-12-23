@@ -1,4 +1,5 @@
 import "server-only";
+import { cache } from "react";
 import { redirect } from "next/navigation";
 import { createClient } from "./supabase/server";
 
@@ -9,8 +10,11 @@ export type Viewer = {
   fullName: string | null;
 };
 
-/** Returns the signed-in user and profile, or null. Uses getUser() (verified with Supabase), not getSession(). */
-export async function getViewer(): Promise<Viewer | null> {
+/**
+ * Returns the signed-in user and profile, or null. Uses getUser() (verified with Supabase), not getSession().
+ * Wrapped in React cache(): layouts, pages and guards in the same request share one lookup.
+ */
+export const getViewer = cache(async (): Promise<Viewer | null> => {
   const supabase = await createClient();
   const {
     data: { user },
@@ -29,7 +33,7 @@ export async function getViewer(): Promise<Viewer | null> {
     role: (profile?.role as Viewer["role"]) ?? "customer",
     fullName: profile?.full_name ?? null,
   };
-}
+});
 
 /** Page-level guard. Defense in depth: proxy redirects, then each page re-checks the role. */
 export async function requireRole(roles: Viewer["role"][], nextPath: string): Promise<Viewer> {

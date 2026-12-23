@@ -3,7 +3,7 @@
 **Great food, after hours.** A marketplace where restaurants list surplus food in timed order windows, and customers reserve it at up to 80% off.
 
 - Stack: Next.js 16 · React 19 · Tailwind 4 · Motion · Supabase (Postgres, Auth, Storage, RLS) · Stripe Checkout + Connect · Web Push
-- Docs: [`docs/`](docs) (research, architecture, database, security, environment variables)
+- Docs: [`docs/`](docs) (research, architecture, database, security, environment variables, performance)
 - Brand: [`brand/BRAND-GUIDELINES.md`](brand/BRAND-GUIDELINES.md) and [`brand/brand-book.html`](brand/brand-book.html)
 
 ## Quick start (demo mode, no accounts needed)
@@ -18,7 +18,7 @@ Demo mode shows sample drops so you can review the design. Ordering is disabled 
 
 ## Full setup
 
-1. **Supabase.** Create a project. Run `supabase/migrations/0001_init.sql` in the SQL editor, or `supabase db push` with the CLI.
+1. **Supabase.** Create a project. Run `supabase/migrations/0001_init.sql`, then `0002_performance.sql`, in the SQL editor (or `supabase db push`).
 2. **Stripe.** Enable Connect (Express). Add the webhook `…/api/webhooks/stripe` with `checkout.session.completed`, `checkout.session.expired` and `account.updated`.
 3. **VAPID keys.** `npx web-push generate-vapid-keys`.
 4. **Environment.** Fill `.env.local` (or your host's settings) using [`docs/05-environment-variables.md`](docs/05-environment-variables.md).

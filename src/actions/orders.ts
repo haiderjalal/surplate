@@ -35,16 +35,14 @@ export async function startCheckoutAction(formData: FormData) {
 
   // Service role: needed to read the restaurant's Stripe account id and store the session id on the order.
   const admin = createAdminClient();
-  const { data: listing } = await admin
+  // One round trip: listing plus its restaurant (service role, needed for the Connect account id).
+  const { data: row } = await admin
     .from("listings")
-    .select("title, restaurant_id")
+    .select("title, restaurant_id, restaurants(name, stripe_account_id)")
     .eq("id", listingId)
     .single();
-  const { data: restaurant } = await admin
-    .from("restaurants")
-    .select("name, stripe_account_id")
-    .eq("id", listing!.restaurant_id)
-    .single();
+  const restaurant = row?.restaurants as unknown as { name: string; stripe_account_id: string | null } | null;
+  const listingTitle = row?.title as string;
 
   if (!restaurant?.stripe_account_id) {
     await admin.rpc("release_order", { p_order_id: order.id, p_status: "cancelled" });
@@ -70,7 +68,7 @@ export async function startCheckoutAction(formData: FormData) {
             price_data: {
               currency: CURRENCY,
               unit_amount: unitAmount,
-              product_data: { name: `${listing!.title} · ${restaurant.name}` },
+              product_data: { name: `${listingTitle} · ${restaurant!.name}` },
             },
           },
           ...(feeAmount > 0

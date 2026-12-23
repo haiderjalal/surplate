@@ -3,11 +3,11 @@ import { redirect } from "next/navigation";
 import type { Metadata } from "next";
 import { requireRole } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
-import { cancelListingAction, completePickupAction, startStripeOnboardingAction } from "@/actions/restaurant";
-import { formatCents, formatTimeRange, discountPercent } from "@/lib/money";
-import { ListingArt } from "@/components/PlaceholderArt";
+import { completePickupAction, startStripeOnboardingAction } from "@/actions/restaurant";
+import { formatCents } from "@/lib/money";
+import { ListingRow } from "@/components/ListingRow";
 import { Reveal } from "@/components/Reveal";
-import type { Listing, Order, Restaurant } from "@/types";
+import type { ListingSummary, OrderSummary, Restaurant } from "@/types";
 
 export const metadata: Metadata = { title: "Restaurant dashboard" };
 
@@ -52,11 +52,11 @@ export default async function RestaurantDashboard({
   const restaurant = restaurantRow as Restaurant;
 
   const [{ data: listingRows }, { data: orderRows }] = await Promise.all([
-    supabase.from("listings").select("*").eq("restaurant_id", restaurant.id).order("created_at", { ascending: false }).limit(60),
-    supabase.from("orders").select("*").eq("restaurant_id", restaurant.id).in("status", ["paid", "picked_up"]).order("created_at", { ascending: false }).limit(60),
+    supabase.from("listings").select("id, title, image_path, original_price_cents, sale_price_cents, quantity_total, quantity_left, pickup_start, pickup_end, status, created_at").eq("restaurant_id", restaurant.id).order("created_at", { ascending: false }).limit(60),
+    supabase.from("orders").select("id, listing_title, quantity, status, pickup_code, restaurant_payout_cents, created_at").eq("restaurant_id", restaurant.id).in("status", ["paid", "picked_up"]).order("created_at", { ascending: false }).limit(60),
   ]);
-  const listings = (listingRows ?? []) as Listing[];
-  const orders = (orderRows ?? []) as Order[];
+  const listings = (listingRows ?? []) as ListingSummary[];
+  const orders = (orderRows ?? []) as OrderSummary[];
 
   const activeDrops = listings.filter((l) => l.status === "live").length;
   const paidOrders = orders.filter((o) => o.status === "paid").length;
@@ -115,33 +115,9 @@ export default async function RestaurantDashboard({
             </div>
           ) : (
             <ul className="space-y-4">
-              {listings.map((l) => {
-                const pct = discountPercent(l.original_price_cents, l.sale_price_cents);
-                const canCancel = l.status === "live" || l.status === "sold_out";
-                return (
-                  <li key={l.id} className="card flex gap-5 p-4">
-                    <div className="h-24 w-28 shrink-0 overflow-hidden rounded-2xl">
-                      <ListingArt id={l.id} imagePath={l.image_path} alt={l.title} />
-                    </div>
-                    <div className="flex min-w-0 flex-1 flex-col gap-1.5">
-                      <div className="flex flex-wrap items-center gap-2">
-                        <h3 className="truncate text-lg font-bold">{l.title}</h3>
-                        <StatusChip status={l.status} />
-                      </div>
-                      <p className="text-sm text-muted">
-                        <span className="font-semibold text-ember">{formatCents(l.sale_price_cents)}</span> · −{pct}% · {l.quantity_left}/{l.quantity_total} left
-                      </p>
-                      <p className="text-xs text-muted">{formatTimeRange(l.pickup_start, l.pickup_end)}</p>
-                      {canCancel && (
-                        <form action={cancelListingAction} className="mt-auto">
-                          <input type="hidden" name="listingId" value={l.id} />
-                          <button type="submit" className="text-sm font-semibold text-ember-deep underline-offset-4 hover:underline">Cancel drop</button>
-                        </form>
-                      )}
-                    </div>
-                  </li>
-                );
-              })}
+              {listings.map((l) => (
+                <ListingRow key={l.id} listing={l} />
+              ))}
             </ul>
           )}
         </section>
@@ -198,15 +174,4 @@ function Banner({ tone, title, body }: { tone: "ok" | "warn"; title: string; bod
       <p className="mt-1 text-sm text-ink/75">{body}</p>
     </div>
   );
-}
-
-function StatusChip({ status }: { status: Listing["status"] }) {
-  const map: Record<Listing["status"], [string, string]> = {
-    live: ["Live", "bg-emerald-100 text-emerald-800"],
-    sold_out: ["Sold out", "bg-ink/10 text-ink"],
-    expired: ["Expired", "bg-ink/10 text-muted"],
-    cancelled: ["Cancelled", "bg-ember/15 text-ember-deep"],
-  };
-  const [label, cls] = map[status];
-  return <span className={`rounded-full px-2.5 py-1 text-xs font-bold ${cls}`}>{label}</span>;
 }

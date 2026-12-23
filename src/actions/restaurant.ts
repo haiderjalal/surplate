@@ -2,6 +2,7 @@
 
 import { randomUUID } from "node:crypto";
 import { redirect } from "next/navigation";
+import { after } from "next/server";
 import { revalidatePath } from "next/cache";
 import { createClient } from "@/lib/supabase/server";
 import { createAdminClient } from "@/lib/supabase/admin";
@@ -18,7 +19,7 @@ import {
 } from "@/lib/validation";
 import { discountPercent } from "@/lib/money";
 
-const EXT: Record<string, string> = { "image/jpeg": "jpg", "image/png": "png", "image/webp": "webp" };
+const EXT: Record<string, string> = { "image/jpeg": "jpg", "image/png": "png", "image/webp": "webp", "image/avif": "avif" };
 
 function slugify(input: string): string {
   return input
@@ -81,14 +82,18 @@ export async function startStripeOnboardingAction() {
   const stripe = getStripe();
   let accountId = row?.stripe_account_id ?? null;
   if (!accountId) {
-    const account = await stripe.accounts.create({
-      type: "express",
-      country: STRIPE_COUNTRY,
-      email: user.email,
-      capabilities: { card_payments: { requested: true }, transfers: { requested: true } },
-      business_profile: { name: restaurant.name },
-      metadata: { restaurant_id: restaurant.id },
-    });
+    const account = await stripe.accounts.create(
+      {
+        type: "express",
+        country: STRIPE_COUNTRY,
+        email: user.email,
+        capabilities: { card_payments: { requested: true }, transfers: { requested: true } },
+        business_profile: { name: restaurant.name },
+        metadata: { restaurant_id: restaurant.id },
+      },
+      // Retries (see lib/stripe.ts) must never create a second connected account for the same restaurant.
+      { idempotencyKey: `restaurant-account-${restaurant.id}` },
+    );
     accountId = account.id;
     await admin.from("restaurants").update({ stripe_account_id: accountId }).eq("id", restaurant.id);
   }
@@ -171,14 +176,22 @@ export async function createListingAction(formData: FormData) {
 
   if (error || !created) redirect("/restaurant/listings/new?error=failed");
 
-  // Fire-and-forget push to subscribers. A failed push must never block the listing.
-  notifyNewListing({
+  // Push fan-out runs after the response is sent, so the restaurant never waits on subscriber delivery.
+  // A failed push never blocks publishing and is only logged.
+  const alert = {
     listingId: created.id,
     title: d.title,
     restaurantName: restaurant.name,
     city: restaurant.city,
     percentOff: discountPercent(original, sale),
-  }).catch((err) => console.error("push fan-out failed", err));
+  };
+  after(async () => {
+    try {
+      await notifyNewListing(alert);
+    } catch (err) {
+      console.error("push fan-out failed", err);
+    }
+  });
 
   revalidatePath("/deals");
   revalidatePath("/restaurant");

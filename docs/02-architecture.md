@@ -85,7 +85,7 @@ Sign up as restaurant → onboarding form → admin approves → "Set up payouts
 
 ## Deployment checklist
 
-1. Create a Supabase project. Run `supabase/migrations/0001_init.sql` (or `supabase db push`).
+1. Create a Supabase project. Run `supabase/migrations/0001_init.sql`, then `0002_performance.sql` (or `supabase db push`).
 2. Create a Stripe account, enable Connect (Express), and add the webhook endpoint `https://<site>/api/webhooks/stripe` for events: `checkout.session.completed`, `checkout.session.expired`, `account.updated`.
 3. Generate VAPID keys (`npx web-push generate-vapid-keys`).
 4. Set environment variables in the host (see `docs/05-environment-variables.md`).

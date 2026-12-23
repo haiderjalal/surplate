@@ -36,11 +36,13 @@ export default async function DealPage({
   const { id } = await params;
   if (!/^[0-9a-f-]{36}$/i.test(id)) notFound();
 
-  const { listing, demo } = await getListing(id);
+  // Independent reads run in parallel: listing, query-string flags and the session.
+  const [{ listing, demo }, sp, viewer] = await Promise.all([
+    getListing(id),
+    searchParams,
+    isSupabaseConfigured() ? getViewer() : Promise.resolve(null),
+  ]);
   if (!listing) notFound();
-
-  const sp = await searchParams;
-  const viewer = isSupabaseConfigured() ? await getViewer() : null;
   const pct = discountPercent(listing.original_price_cents, listing.sale_price_cents);
   const now = Date.now();
   const orderable = now >= new Date(listing.order_opens_at).getTime() && now < new Date(listing.order_closes_at).getTime() && listing.status === "live";

@@ -4,21 +4,21 @@ const supabaseHost = process.env.NEXT_PUBLIC_SUPABASE_URL
   ? new URL(process.env.NEXT_PUBLIC_SUPABASE_URL).host
   : "*.supabase.co";
 
-// Content Security Policy. 'unsafe-inline' for styles is required by Motion/Tailwind;
-// scripts use Next's inline bootstrap, so a nonce-based CSP is the next hardening step (see docs/04-security.md).
 const siteIsHttps = (process.env.NEXT_PUBLIC_SITE_URL ?? "").startsWith("https://");
+
+// Fonts are self-hosted (see src/app/layout.tsx), so no third-party font origins are needed.
+// 'unsafe-inline' for scripts is required by Next's inline bootstrap. A nonce-based CSP is the next hardening step.
 const csp = [
   "default-src 'self'",
   "script-src 'self' 'unsafe-inline'",
-  "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
-  "font-src 'self' https://fonts.gstatic.com data:",
+  "style-src 'self' 'unsafe-inline'",
+  "font-src 'self' data:",
   `img-src 'self' data: blob: https://${supabaseHost} https://*.supabase.co`,
   `connect-src 'self' https://${supabaseHost} wss://${supabaseHost} https://*.supabase.co wss://*.supabase.co https://api.stripe.com`,
   "frame-ancestors 'none'",
   "base-uri 'self'",
   "form-action 'self' https://checkout.stripe.com",
   "object-src 'none'",
-  // Only when serving over HTTPS. Otherwise it breaks http://localhost in development and tests.
   ...(siteIsHttps ? ["upgrade-insecure-requests"] : []),
 ].join("; ");
 
@@ -35,8 +35,31 @@ const securityHeaders = [
 const nextConfig: NextConfig = {
   poweredByHeader: false,
   reactStrictMode: true,
+  // gzip for every response. Vercel adds Brotli at the edge when the client accepts it.
+  compress: true,
+  images: {
+    // AVIF first, WebP as fallback. The optimizer picks the best format the browser accepts.
+    formats: ["image/avif", "image/webp"],
+    minimumCacheTTL: 60 * 60 * 24,
+    remotePatterns: [
+      { protocol: "https", hostname: "*.supabase.co", pathname: "/storage/v1/object/public/**" },
+    ],
+  },
   async headers() {
-    return [{ source: "/:path*", headers: securityHeaders }];
+    return [
+      { source: "/:path*", headers: securityHeaders },
+      // Brand and icon files change rarely: cache for a day in browsers and at the CDN.
+      {
+        source: "/(brand/.*|favicon.svg)",
+        headers: [{ key: "Cache-Control", value: "public, max-age=86400, stale-while-revalidate=604800" }],
+      },
+      // The service worker must always be revalidated so users get push fixes quickly.
+      { source: "/sw.js", headers: [{ key: "Cache-Control", value: "no-cache" }] },
+      {
+        source: "/manifest.webmanifest",
+        headers: [{ key: "Cache-Control", value: "public, max-age=86400" }],
+      },
+    ];
   },
 };
 

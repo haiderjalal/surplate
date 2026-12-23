@@ -58,3 +58,23 @@ export type Order = {
   picked_up_at: string | null;
   created_at: string;
 };
+
+/** The columns the restaurant dashboard reads. Keeping these narrow keeps dashboard payloads small. */
+export type ListingSummary = Pick<
+  Listing,
+  | "id"
+  | "title"
+  | "image_path"
+  | "original_price_cents"
+  | "sale_price_cents"
+  | "quantity_total"
+  | "quantity_left"
+  | "pickup_start"
+  | "pickup_end"
+  | "status"
+>;
+
+export type OrderSummary = Pick<
+  Order,
+  "id" | "listing_title" | "quantity" | "status" | "pickup_code" | "restaurant_payout_cents" | "created_at"
+>;
