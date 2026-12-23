@@ -1,7 +1,7 @@
 -- =====================================================================
 -- Surplate · initial schema
 -- Run with: supabase db push   (or paste into the SQL editor, in order)
--- Principles:
+-- Principles:...
 --   * RLS is ON for every table. Clients get only what a policy grants.
 --   * Money is stored in integer cents. Prices and fees are computed in SQL, never trusted from the client.
 --   * Stock and order state change only through SECURITY DEFINER functions with explicit checks.
