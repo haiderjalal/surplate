@@ -108,7 +108,7 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
 
           <section className="card p-6">
             <h2 className="text-xl font-bold">Maintenance</h2>
-            <p className="mt-1 text-sm text-muted">The cron job runs every five minutes. Use this to run it now.</p>
+            <p className="mt-1 text-sm text-muted">No scheduled sweep is configured. Run it manually to release abandoned holds and close finished drops.</p>
             <form action={expireNowAction} className="mt-5">
               <button type="submit" className="btn btn-ghost w-full">Release expired holds now</button>
             </form>

@@ -56,7 +56,7 @@ Admin
 - Release expired holds on demand
 
 Platform
-- Cron: releases abandoned reservations and closes listings every five minutes
+- Expiry sweep: releases abandoned reservations and closes finished listings. Triggered manually for now (admin console or external scheduler)
 - Stripe webhooks for payment, expiry and Connect account status
 - Demo mode with sample inventory for design review
 

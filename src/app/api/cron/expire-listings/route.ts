@@ -2,8 +2,9 @@ import { timingSafeEqual } from "node:crypto";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { requiredEnv } from "@/lib/env";
 
-// Run every 5 minutes (see vercel.json or Supabase pg_cron). Releases abandoned reservations and closes listings
-// whose order window has ended. Protected by a shared secret so the public cannot trigger it.
+// Sweep endpoint: releases abandoned reservations and closes listings whose order window has ended.
+// No schedule is configured. Call it from any external scheduler with the bearer secret, or use the admin button.
+// Protected by a shared secret so the public cannot trigger it.
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 

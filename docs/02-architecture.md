@@ -11,7 +11,7 @@
 | Payments | **Stripe Checkout** + **Stripe Connect (Express)** | Destination charges send the restaurant's share and keep the platform fee in one transaction |
 | Notifications | **Web Push** (VAPID) via `web-push`, service worker `public/sw.js` | No app install needed; works on Android and desktop, iOS 16.4+ when added to home screen |
 | Validation | **zod 4** | One schema per form/action, same rules on every entry point |
-| Hosting | **Vercel** (or any Node host) + Supabase cloud | Vercel cron config included in `vercel.json` |
+| Hosting | **Vercel** (or any Node host) + Supabase cloud | No cron schedule configured (Vercel Hobby allows only daily cron jobs) |
 
 ## Repository layout
 
@@ -33,14 +33,13 @@ surplate/
 │   │   ├── auth/              Login, signup, email callback
 │   │   └── api/
 │   │       ├── webhooks/stripe/        Verified Stripe events
-│   │       └── cron/expire-listings/   Bearer-protected cron
+│   │       └── cron/expire-listings/   Bearer-protected sweep (no schedule configured)
 │   ├── actions/               Server Actions (auth, restaurant, orders, push, admin)
 │   ├── components/            UI and motion components
 │   ├── lib/                   config, env, money, validation, data, stripe, push, supabase clients
 │   ├── proxy.ts               Session refresh and route guards
 │   └── types/                 Shared row types
 ├── next.config.ts             Security headers and CSP
-├── vercel.json                Cron schedule
 └── .env.example               Every variable, with comments
 ```
 
@@ -61,7 +60,7 @@ surplate/
 4. The session id is written to the order using the service role, then the customer is redirected to Stripe.
 5. Stripe webhook `checkout.session.completed` → `mark_order_paid` (idempotent) → order is `paid` and the pickup code appears in "My orders".
 6. `checkout.session.expired` → `release_order` returns the stock.
-7. Cron (`expire_stale`) releases any reservation whose 31-minute hold has run out, and closes listings past their last order time.
+7. The expiry sweep (`expire_stale`) releases any reservation whose 31-minute hold has run out, and closes listings past their last order time. No schedule is configured yet. Run it from the admin console, or wire `/api/cron/expire-listings` to an external scheduler.
 
 ### 3. Pickup
 Customer shows the six-digit code. Restaurant enters it on the dashboard → `complete_pickup(restaurant_id, code)` checks that the caller owns the restaurant and that the order is `paid`, then sets `picked_up`.
@@ -91,5 +90,5 @@ Sign up as restaurant → onboarding form → admin approves → "Set up payouts
 3. Generate VAPID keys (`npx web-push generate-vapid-keys`).
 4. Set environment variables in the host (see `docs/05-environment-variables.md`).
 5. Set the first admin: `update public.profiles set role = 'admin' where id = '<auth user id>';` (run once in the SQL editor; admin can never be self-assigned through the app).
-6. Deploy. Verify `/api/cron/expire-listings` returns 401 without the bearer token and 200 with it.
+6. Deploy. If you set `CRON_SECRET` and call `/api/cron/expire-listings`, verify it returns 401 without the bearer token and 200 with it.
 7. Run a test purchase with Stripe test cards, then the pickup flow end to end.

@@ -93,7 +93,7 @@ erDiagram
 | `reserve_listing(listing_id, quantity)` | Authenticated customer | Locks listing row, checks status/window/stock/restaurant approval, decrements stock, computes fees, inserts `pending_payment` order. Returns the order |
 | `mark_order_paid(session_id, payment_intent)` | Service role (Stripe webhook) | Idempotent `pending_payment → paid` |
 | `release_order(order_id, status)` | Service role | Returns stock for an unpaid order and sets `expired` or `cancelled` |
-| `expire_stale(now)` | Service role (cron) | Releases expired holds, marks past-window listings `expired` |
+| `expire_stale(now)` | Service role (admin action or external scheduler) | Releases expired holds, marks past-window listings `expired` |
 | `complete_pickup(restaurant_id, code)` | Authenticated restaurant owner | Verifies ownership, marks the matching paid order `picked_up` |
 | `cancel_listing(listing_id)` | Authenticated restaurant owner | Sets a live or sold-out listing to `cancelled` |
 | `is_admin()` | Used by RLS and admin checks | True if the caller's profile role is `admin` |

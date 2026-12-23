@@ -12,7 +12,7 @@ This document lists what is implemented, how to verify it, and what remains befo
 | Overselling | Row lock (`FOR UPDATE`) on listing during reservation | `reserve_listing()` |
 | Payment integrity | Stripe webhook signature verified against the raw body | `api/webhooks/stripe/route.ts` |
 | Idempotency | Checkout idempotency key per order; `mark_order_paid` only moves `pending_payment` | `actions/orders.ts`, SQL |
-| Abandoned holds | Stock released by Stripe expiry webhook and by cron | `release_order()`, `expire_stale()` |
+| Abandoned holds | Stock released by Stripe expiry webhook; the sweep covers the rest when triggered | `release_order()`, `expire_stale()` |
 | Connect exposure | `stripe_account_id` never granted to `anon` or `authenticated` | column grants |
 | Service role | Used only server-side, `server-only` import guard, after explicit auth check | `lib/supabase/admin.ts`, admin actions |
 | Input validation | zod schemas on every form and action, length and range limits in DB too | `lib/validation.ts`, table `check` constraints |
@@ -67,7 +67,7 @@ This document lists what is implemented, how to verify it, and what remains befo
 # 1. Headers present
 curl -sI http://localhost:3000 | grep -iE "content-security|strict-transport|x-frame"
 
-# 2. Cron requires secret
+# 2. Sweep endpoint requires secret (only if CRON_SECRET is set)
 curl -s -o /dev/null -w "%{http_code}\n" http://localhost:3000/api/cron/expire-listings      # 401
 curl -s -o /dev/null -w "%{http_code}\n" -H "authorization: Bearer $CRON_SECRET" http://localhost:3000/api/cron/expire-listings  # 200
 

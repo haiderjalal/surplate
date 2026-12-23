@@ -39,7 +39,7 @@ Demo mode shows sample drops so you can review the design. Ordering is disabled 
 
 ## Deploy
 
-Vercel works out of the box. `vercel.json` schedules `/api/cron/expire-listings` every five minutes; Vercel sends `CRON_SECRET` as a bearer token. Any Node host works if you schedule that route yourself.
+Vercel works out of the box. There is no cron schedule configured. Abandoned checkouts release their stock through the Stripe expiry webhook, and admins can release everything else from the admin console. To automate the sweep later, call `GET /api/cron/expire-listings` with `Authorization: Bearer $CRON_SECRET` from any scheduler (a paid Vercel cron, Supabase `pg_cron`, or an external service).
 
 ## Before going live
 

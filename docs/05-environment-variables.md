@@ -16,7 +16,7 @@ Rule of thumb: anything starting with `NEXT_PUBLIC_` is shipped to every browser
 | `NEXT_PUBLIC_VAPID_PUBLIC_KEY` | Public | Generate once: `npx web-push generate-vapid-keys` | `B...` (URL-safe base64) |
 | `VAPID_PRIVATE_KEY` | **SECRET** | Same command as above | URL-safe base64 |
 | `VAPID_SUBJECT` | Config | A `mailto:` or `https:` contact you control | `mailto:support@yourdomain.com` |
-| `CRON_SECRET` | **SECRET** | Generate: `openssl rand -hex 32`. Vercel sends it as a bearer token to the cron route | 64 hex characters |
+| `CRON_SECRET` | **SECRET** (optional) | Only needed if an external scheduler calls `/api/cron/expire-listings`. Generate: `openssl rand -hex 32` | 64 hex characters |
 | `NEXT_PUBLIC_SITE_URL` | Public | Your canonical URL, no trailing slash | `https://surplate.example` |
 
 ## Optional variables (with defaults)
